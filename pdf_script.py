@@ -11,9 +11,19 @@ from pypdf.generic import ArrayObject, NameObject
 
 st.set_page_config(page_title="Auto Fill PDF Forms", page_icon="📄")
 
-EXAMPLES = Path(__file__).parent / "examples"
-EXAMPLE_PDF = EXAMPLES / "Example Pay Rate Form.pdf"
-EXAMPLE_XLSX = EXAMPLES / "Example Employee Data.xlsx"
+HERE = Path(__file__).parent
+
+
+def find_example(name):
+    """Example files may sit in an examples/ folder or next to this script."""
+    for path in (HERE / "examples" / name, HERE / name):
+        if path.exists():
+            return path
+    return None
+
+
+EXAMPLE_PDF = find_example("Example Pay Rate Form.pdf")
+EXAMPLE_XLSX = find_example("Example Employee Data.xlsx")
 SKIP = "(leave blank)"
 TRUTHY = {"yes", "y", "true", "x", "1", "checked", "on"}
 
@@ -103,10 +113,10 @@ with st.expander("👀 New here? Try it with example files"):
         "lines up with a field on the form, and each row becomes one filled PDF."
     )
     c1, c2 = st.columns(2)
-    c1.download_button(
+    if EXAMPLE_PDF: c1.download_button(
         "Example fillable PDF", EXAMPLE_PDF.read_bytes(), EXAMPLE_PDF.name, "application/pdf"
     )
-    c2.download_button(
+    if EXAMPLE_XLSX: c2.download_button(
         "Example spreadsheet",
         EXAMPLE_XLSX.read_bytes(),
         EXAMPLE_XLSX.name,

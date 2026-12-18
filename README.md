@@ -16,7 +16,7 @@ For checkboxes, put Yes, X or True in the cell to tick the box.
 
 ## Try it with examples
 
-The [`examples`](examples) folder has a sample fillable PDF and a matching spreadsheet. You can also download both from inside the app.
+`Example Pay Rate Form.pdf` and `Example Employee Data.xlsx` are a sample fillable PDF and a matching spreadsheet. You can also download both from inside the app.
 
 ## Run locally
 
